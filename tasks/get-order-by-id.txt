@@ -1,0 +1,1 @@
+Add an endpoint GET /api/orders/{id} that returns the order, or a 404 if it doesn't exist. Include tests.
