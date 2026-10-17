@@ -85,7 +85,7 @@ set -e
 ended="$(python3 -c 'import time; print(time.time())')"
 
 git -C "$ws" add -A
-git -C "$ws" diff --cached --binary HEAD -- . ':(exclude)target' >"$out/diff.patch"
+git -C "$ws" -c diff.mnemonicPrefix=false diff --src-prefix=a/ --dst-prefix=b/ --cached --binary HEAD -- . ':(exclude)target' >"$out/diff.patch"
 
 set +e
 (cd "$ws" && ./mvnw -B -q test) >"$out/mvn-test.log" 2>&1
