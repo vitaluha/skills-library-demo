@@ -28,11 +28,11 @@ unless the user approved a spec for this ticket earlier in this session.
 4. **Consult the standards.** Load `spring-boot-api` and plan against it. Don't answer convention questions from memory.
 5. **Confirm repo and base branch.** Base is the repo's default branch unless the ticket says otherwise.
 6. **Write the spec and wait.** Use [references/implementation-spec.md](references/implementation-spec.md). End with: "Approval is needed before branching. Reply "go ahead" to start code mode." Then STOP. Nothing below this line runs without that approval.
-7. **Branch** with `repo-host`: `<ticket-key-lowercase>-<short-slug>`.
+7. **Branch** with `repo-host`: `<ticket-key-lowercase>-<short-slug>`. Move the ticket to "In Progress".
 8. **Implement and write tests.** Follow the approved spec. If you have to deviate, say so before editing and record it for the PR.
 9. **Run the targeted tests** (the classes the spec names, not the whole suite). If one fails, fix and rerun. After **two failed fix attempts, STOP**, show the failure, and ask. Don't try a third idea on your own.
 10. **Check, commit, push.** Review your own diff, check the base branch hasn't moved, commit with the ticket key in the message, push with `repo-host`.
-11. **Open the PR** with `repo-host`, using its description template and a reviewer checklist. Comment the PR link on the ticket with `linear-ticket`.
+11. **Open the PR** with `repo-host`, using its description template and a reviewer checklist. Comment the PR link on the ticket and move it to "In Review" with `linear-ticket`.
 
 ## What NOT to do
 
