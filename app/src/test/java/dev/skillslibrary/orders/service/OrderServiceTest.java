@@ -15,6 +15,7 @@ import dev.skillslibrary.orders.error.ErrorCode;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneOffset;
+import java.util.Optional;
 import org.junit.jupiter.api.Test;
 
 class OrderServiceTest {
@@ -31,6 +32,26 @@ class OrderServiceTest {
 
         assertThat(response.totalCents()).isEqualTo(3750);
         assertThat(response.createdAt()).isEqualTo(Instant.parse("2026-10-01T12:00:00Z"));
+    }
+
+    @Test
+    void shouldReturnOrderWhenIdExists() {
+        given(repository.findById(7L))
+                .willReturn(Optional.of(new Order("c-42", "MUG-01", 2, 1250, Instant.now(clock))));
+
+        var response = service.get(7L);
+
+        assertThat(response.customerId()).isEqualTo("c-42");
+        assertThat(response.totalCents()).isEqualTo(2500);
+    }
+
+    @Test
+    void shouldThrowNotFoundWhenIdIsUnknown() {
+        given(repository.findById(99L)).willReturn(Optional.empty());
+
+        assertThatThrownBy(() -> service.get(99L))
+                .isInstanceOf(OrderNotFoundException.class)
+                .hasMessage("Order 99 was not found");
     }
 
     @Test
