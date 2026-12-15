@@ -51,6 +51,14 @@ public class OrderService {
         return orders;
     }
 
+    @Transactional(readOnly = true)
+    public OrderResponse get(Long id) {
+        Order order = orderRepository.findById(id)
+                .orElseThrow(() -> new OrderNotFoundException(id));
+        log.info("order.fetched orderId={}", order.getId());
+        return toResponse(order);
+    }
+
     private static OrderResponse toResponse(Order order) {
         return new OrderResponse(
                 order.getId(),
