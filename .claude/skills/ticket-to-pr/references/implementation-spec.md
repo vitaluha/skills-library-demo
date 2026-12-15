@@ -1,6 +1,7 @@
 # Implementation spec (template)
 
-Write the spec in the chat, in this order. Keep it short enough to read in a minute.
+Write the spec in the chat, in this order. Keep it to 18 lines or fewer, so a reviewer reads it in a minute:
+one line per file, one line per test case.
 
 ```
 Implementation Spec: <KEY> (plan mode, no changes made)
