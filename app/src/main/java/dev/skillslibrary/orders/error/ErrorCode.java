@@ -5,6 +5,7 @@ import org.springframework.http.HttpStatus;
 /** Every error code the API can return. The code is the contract; the message is for humans. */
 public enum ErrorCode {
     VALIDATION_FAILED(HttpStatus.BAD_REQUEST),
+    ORDER_NOT_FOUND(HttpStatus.NOT_FOUND),
     ORDER_LIMIT_EXCEEDED(HttpStatus.UNPROCESSABLE_ENTITY),
     INTERNAL_ERROR(HttpStatus.INTERNAL_SERVER_ERROR);
 
