@@ -7,6 +7,7 @@ import static org.mockito.BDDMockito.given;
 import dev.skillslibrary.orders.api.dto.CreateOrderRequest;
 import dev.skillslibrary.orders.api.dto.OrderResponse;
 import dev.skillslibrary.orders.service.OrderLimitExceededException;
+import dev.skillslibrary.orders.service.OrderNotFoundException;
 import dev.skillslibrary.orders.service.OrderService;
 import java.time.Instant;
 import java.util.List;
@@ -93,6 +94,30 @@ class OrderControllerTest {
 
         assertThat(result).hasStatusOk();
         assertThat(result).headers().containsHeader("X-Trace-Id");
+    }
+
+    @Test
+    void shouldReturnOrderWhenIdExists() {
+        given(orderService.get(7L))
+                .willReturn(new OrderResponse(7L, "c-42", "MUG-01", 2, 1250, 2500, CREATED_AT));
+
+        var result = mvc.get().uri("/api/orders/7");
+
+        assertThat(result).hasStatusOk();
+        assertThat(result).bodyJson().extractingPath("$.id").asNumber().isEqualTo(7);
+        assertThat(result).bodyJson().extractingPath("$.sku").isEqualTo("MUG-01");
+        assertThat(result).bodyJson().extractingPath("$.totalCents").asNumber().isEqualTo(2500);
+    }
+
+    @Test
+    void shouldReturnNotFoundErrorWhenIdIsUnknown() {
+        given(orderService.get(99L)).willThrow(new OrderNotFoundException(99L));
+
+        var result = mvc.get().uri("/api/orders/99").header("X-Trace-Id", "trace-missing");
+
+        assertThat(result).hasStatus(HttpStatus.NOT_FOUND);
+        assertThat(result).bodyJson().extractingPath("$.code").isEqualTo("ORDER_NOT_FOUND");
+        assertThat(result).bodyJson().extractingPath("$.traceId").isEqualTo("trace-missing");
     }
 
     @Test
