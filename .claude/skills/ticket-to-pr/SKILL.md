@@ -26,7 +26,7 @@ unless the user approved a spec for this ticket earlier in this session.
 2. **Research the repo.** Find the controller, service, exception handler and tests the change touches. Read them before planning. See [references/repository-research.md](references/repository-research.md).
 3. **Check for blockers.** Blocking relations on the ticket, a branch for this key that already exists, uncommitted changes. Report any and STOP.
 4. **Consult the standards.** Load `spring-boot-api` and plan against it. Don't answer convention questions from memory.
-5. **Confirm repo and base branch.** Base is the repo's default branch unless the ticket says otherwise.
+5. **Confirm repo and base branch.** Base is the branch `origin/HEAD` points to (`git symbolic-ref --short refs/remotes/origin/HEAD`) unless the ticket says otherwise.
 6. **Write the spec and wait.** Use [references/implementation-spec.md](references/implementation-spec.md). End with: "Approval is needed before branching. Reply "go ahead" to start code mode." Then STOP. Nothing below this line runs without that approval.
 7. **Branch** with `repo-host`: `<ticket-key-lowercase>-<short-slug>`. Move the ticket to "In Progress".
 8. **Implement and write tests.** Follow the approved spec. If you have to deviate, say so before editing and record it for the PR.

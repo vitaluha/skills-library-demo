@@ -5,6 +5,11 @@ description: Branch, push and open pull requests for this repo on GitHub with th
 
 # Repo host (GitHub)
 
+## Base branch
+
+The base is the branch `origin/HEAD` points to in this clone: `git symbolic-ref --short refs/remotes/origin/HEAD`
+(strip `origin/`). Don't ask the GitHub API for the default branch; teams point clones at release branches.
+
 ## Branch
 
 `git switch -c <ticket-key-lowercase>-<short-slug>` from an up-to-date base:
